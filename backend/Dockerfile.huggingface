@@ -1,0 +1,45 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=7860 \
+    STORAGE_ROOT=/tmp/aihs_storage \
+    DATABASE_URL=sqlite:////tmp/aihs_storage/ai_highlight_studio.db \
+    TASK_RUNNER=local \
+    AUTO_CLEANUP_SOURCE_AFTER_RENDER=true \
+    HOME=/home/user
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libgl1 \
+    libglib2.0-0 \
+    libsndfile1 \
+    libass9 \
+    fonts-dejavu-core \
+    fonts-noto-core \
+    chromium \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Hugging Face Spaces runs as non-root UID 1000
+RUN useradd -m -u 1000 user
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+COPY alembic.ini .
+COPY alembic ./alembic
+COPY app ./app
+
+RUN mkdir -p /tmp/aihs_storage/uploads /tmp/aihs_storage/temp /tmp/aihs_storage/thumbnails \
+    /tmp/aihs_storage/audio /tmp/aihs_storage/transcripts /tmp/aihs_storage/exports \
+    /tmp/aihs_storage/assets/music /tmp/aihs_storage/assets/sfx \
+    && chown -R user:user /app /tmp/aihs_storage
+
+USER user
+
+EXPOSE 7860
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]

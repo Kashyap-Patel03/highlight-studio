@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+
+# Runtime Storage & DB
+storage/uploads/*
+storage/temp/*
+storage/thumbnails/*
+storage/audio/*
+storage/transcripts/*
+storage/exports/*
+storage/assets/music/*.wav
+storage/assets/sfx/*.wav
+!storage/**/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Local video media (never commit large video files)
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# Caches
+.cache/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

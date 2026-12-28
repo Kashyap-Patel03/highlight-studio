@@ -1,0 +1,8 @@
+# Optional heavy local AI dependencies
+# Install in GPU/production environments where local Whisper / VLM models are desired:
+#   pip install -r requirements-ai.txt
+faster-whisper>=1.0.3
+openai-whisper>=20240930
+moviepy>=2.0.0
+transformers>=4.45.0
+torch>=2.4.0
